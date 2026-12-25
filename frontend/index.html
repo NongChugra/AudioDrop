@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AudioDrop · Audio converter</title>
+<link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header><nav><div class="brand"><img src="/logo.svg" alt="" width="37" height="37">AudioDrop</div>
+<div class="mode" id="mode">Personal mode</div>
+<button class="icon" id="help" aria-label="Help" title="How AudioDrop works" data-icon="help"></button></nav></header>
+<main>
+<section class="intro">
+<div><h1>Audio converter<span>.</span></h1><p>Turn a YouTube link or a local file into an audio track.</p></div>
+<img src="/record.svg" alt="" width="288" height="176">
+</section>
+<form class="card" id="converter" novalidate>
+<div class="tabs">
+<button type="button" id="linkTab" aria-pressed="true" data-icon="youtube">YouTube link</button>
+<button type="button" id="fileTab" aria-pressed="false" data-icon="upload">Local file</button>
+</div>
+<div class="panel">
+<div id="linkPane">
+<label for="url">Video link</label>
+<div class="field"><span data-icon="link"></span><input id="url" type="url" spellcheck="false" autocomplete="off" placeholder="Paste a YouTube link here">
+<button type="button" id="paste" data-icon="paste">Paste</button></div>
+</div>
+<div id="filePane" hidden>
+<label for="file">Audio or video file</label>
+<label class="drop" id="drop" for="file" data-icon="upload"><span id="filename">Choose a file or drop it here</span><small>Up to 500 MB</small>
+<input type="file" id="file" accept="audio/*,video/*,.mkv,.webm,.opus,.flac,.m4a"></label>
+</div>
+<div class="settings">
+<div><label for="format">Output format</label>
+<div class="field select"><span data-icon="music"></span><select id="format"><option value="mp3">MP3</option><option value="original">Original audio</option></select><span data-icon="down"></span></div></div>
+<div><label>Audio quality</label><div class="quality" id="quality">192 kbps</div></div>
+<button class="primary" id="convert" data-icon="arrow">Convert to MP3</button>
+</div>
+<div id="progress" hidden role="status"><p id="message"></p><progress max="100" value="0"></progress></div>
+<p id="error" hidden role="alert"></p>
+</div>
+</form>
+<section class="recent">
+<div class="heading"><h2>Recent tracks</h2><button class="folder" id="folder" data-icon="folder">Open folder</button><small hidden id="expiry">Available for 1 hour</small></div>
+<div id="tracks" aria-live="polite"></div>
+<div id="empty"><div data-icon="wave"></div><div><strong>No tracks yet</strong><p>Converted audio will appear here.</p></div></div>
+</section>
+<footer><span data-icon="shield"></span><span id="privacy">Audio processing runs on this PC.</span></footer>
+</main>
+<dialog id="info"><button class="icon" id="close" data-icon="close" aria-label="Close"></button>
+<h2>Using AudioDrop</h2><h3>Choose a source</h3><p>Paste a single YouTube video link or pick a local audio or video file. Only use media you have permission to download and convert. Some videos restrict access.</p>
+<h3>Choose your audio</h3><p>MP3 at 192 kbps works on most players. Original audio keeps the source codec without re-encoding. Your browser may not play every format.</p>
+<h3>Find your files</h3><p id="storage"></p><p>Recent tracks shows the last 20 conversions from the past hour. Each recording can be up to two hours long.</p><button id="stop" hidden>Stop personal server</button><p id="stopMessage" role="status"></p></dialog>
+<dialog id="login"><form id="unlock"><h2>Family access</h2><p>Enter the code shown on the host computer.</p><input id="code" required autocomplete="off" aria-label="Access code" placeholder="Access code"><p id="loginError" role="alert"></p><button class="primary">Unlock AudioDrop</button></form></dialog>
+</body></html>
