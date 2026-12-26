@@ -1,6 +1,6 @@
 # AudioDrop
 
-A small, self-hosted Windows web app for turning a local file or one authorized YouTube video into an audio track. The GitHub repository holds the source. Your PC serves the page and processes the audio.
+A small, self-hosted Windows web app for turning a local file or one authorized YouTube video into an audio track. The source code is public. Each installation runs on its own PC, and personal mode only accepts connections from that computer.
 
 ## Personal use
 
@@ -8,7 +8,7 @@ A small, self-hosted Windows web app for turning a local file or one authorized 
 2. Paste a video link, or choose **Local file** and select or drop an audio or video file.
 3. Choose **MP3** for 192 kbps stereo at 44.1 kHz. **Original audio** copies the first audio stream without another lossy encode. The container or metadata may change.
 4. Click **Convert to MP3** or **Extract audio**. The newest file appears under **Recent tracks** with preview and download controls.
-5. **Open folder** shows files saved automatically in `D:\Music\AudioDrop`. The download button saves another copy through your browser. Existing names receive a number.
+5. **Open folder** shows tracks saved automatically in the project's `Music/` folder. Git ignores this entire folder. The download button saves another copy through your browser. Existing names receive a number.
 6. Use **? → Stop personal server** or press Ctrl+C in the launcher. Closing the browser alone leaves the server running.
 
 Personal mode binds to 127.0.0.1. Any user or program on the same computer can reach this local service. Recent tracks shows the last 20 completed jobs from the past hour in this process. Personal files stay on disk when the list clears.
@@ -34,9 +34,9 @@ The connection uses HTTP. People on the network could intercept the code or medi
 
 Install Python 3.12, Node.js 22 or newer and a Windows FFmpeg build with ffprobe and libmp3lame. [FFmpeg's download page](https://ffmpeg.org/download.html) links to Windows builds. The [Gyan essentials package](https://www.gyan.dev/ffmpeg/builds/) includes the required tools.
 
-The launcher looks in `D:\Programing\Tools\FFmpeg\bin` and then PATH. Set `AUDIODROP_BIN` to choose a different bin directory. Set `AUDIODROP_MUSIC` to choose a different personal output directory. Computers without drive D default to the user's Music folder.
+The launcher looks in `D:\Programing\Tools\FFmpeg\bin` and then PATH. Set `AUDIODROP_BIN` to choose a different bin directory. Set `AUDIODROP_MUSIC` to choose a different personal output directory. The default `Music/` folder is created beside `start.bat` on first launch. Back it up separately before deleting or replacing the project directory.
 
-Run **setup.bat** once after cloning, then **start.bat**. Setup creates an isolated Python environment. To update yt-dlp, update the pin in requirements.txt, rerun setup and test before sharing.
+Clone this repository or download and extract the source ZIP. Run **setup.bat** once, then **start.bat**. Setup creates an isolated Python environment. To update yt-dlp, update the pin in requirements.txt, rerun setup and test before sharing.
 
 ## Development
 

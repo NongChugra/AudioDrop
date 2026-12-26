@@ -17,6 +17,11 @@ from backend.app import ROOT, create_app
 from backend.media import tool
 
 
+def music_directory():
+    override = os.environ.get("AUDIODROP_MUSIC")
+    return Path(override) if override else ROOT / "Music"
+
+
 def binding(address):
     if address is None:
         return "127.0.0.1", 8000
@@ -68,8 +73,7 @@ def main():
     host, port = binding(address)
     url = f"http://{host}:{port}"
     code = secrets.token_hex(5) if address else None
-    music = Path(os.environ.get("AUDIODROP_MUSIC", r"D:\Music\AudioDrop" if Path("D:/").exists()
-                                else str(Path.home() / "Music" / "AudioDrop")))
+    music = music_directory()
     app = create_app(music, ROOT / "temp", code=code, host=host)
     print(f"\n  AudioDrop   {url}")
     if code:
